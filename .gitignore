@@ -1,0 +1,10 @@
+# shojiwm + nixos
+.general/configs/shojiwm/node_modules/
+
+# shoji-bar-2 + nixos
+.general/configs/shoji-bar-2/node_modules/
+
+# depended on runtime actions configs
+.general/configs/helix/config.toml
+.general/configs/kitty/kitty.conf
+.general/configs/shojiwm/src/index.tsx

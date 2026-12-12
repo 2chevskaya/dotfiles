@@ -189,16 +189,16 @@ export function initBinds(
     COMPOSITOR.process.spawn({ command: "brightnessctl -q set 0%" });
   });
 
-  COMPOSITOR.key.bind("music-toggle", "Alt+O", () => {
+  COMPOSITOR.key.bind("music-toggle", "Alt+I", () => {
     COMPOSITOR.process.spawn({ command: "mpc toggle" });
   });
   COMPOSITOR.key.bind("music-prev", "Alt+U", () => {
     COMPOSITOR.process.spawn({ command: "mpc prev" });
   });
-  COMPOSITOR.key.bind("music-next", "Alt+I", () => {
+  COMPOSITOR.key.bind("music-next", "Alt+O", () => {
     COMPOSITOR.process.spawn({ command: "mpc next" });
   });
-  COMPOSITOR.key.bind("music-begin", "Alt+B", () => {
+  COMPOSITOR.key.bind("music-begin", "Alt+Y", () => {
     COMPOSITOR.process.spawn({ command: "mpc seek 0" });
   });
   COMPOSITOR.key.bind("music-back", "Alt+N", () => {

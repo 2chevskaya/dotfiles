@@ -93,7 +93,7 @@ export function initStartup(config: GlobalConfig) {
   });
 
   launchOnWorkspace("firefox-at-start", "firefox", 3, "firefox");
-  launchOnWorkspace("Telegram-at-start", "Telegram", 4, "telegram");
+  launchOnWorkspace("Telegram-at-start", "AyuGram", 4, "telegram");
 
   launchOnWorkspace("Terminal-at-startup-1", "kitty --class kitty-1", 1, "kitty-1", true);
   launchOnWorkspace("Terminal-at-startup-2", "kitty --class kitty-2", 2, "kitty-2", true);

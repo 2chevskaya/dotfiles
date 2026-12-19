@@ -54,27 +54,33 @@ export function initBinds(
     COMPOSITOR.process.spawn({ command: "kitty yazi" });
   });
 
-  COMPOSITOR.key.bind("screenshot-region-clipboard", "Print", () => {
+  COMPOSITOR.key.bind("screenshot-full-save", "Ctrl+Alt+Print", () => {
     COMPOSITOR.process.spawn({
-      command: "grim -g \"$(slurp)\" - | wl-copy",
-    });
-  });
-
-  COMPOSITOR.key.bind("screenshot-full-clipboard", "Shift+Print", () => {
-    COMPOSITOR.process.spawn({
-      command: "grim - | wl-copy",
+      command: [
+        "bash", "-c",
+        'IMG="$HOME/Pictures/Screenshots/$(date +%d-%m-%Y_%H-%M-%S).png"; grim - | exiftool -all= - > "$IMG" && wl-copy < "$IMG"'
+      ],
     });
   });
 
   COMPOSITOR.key.bind("screenshot-region-save", "Alt+Print", () => {
     COMPOSITOR.process.spawn({
-      command: "grim -g \"$(slurp)\" \"~/Pictures/Screenshots/$(date +\"%d-%m-%Y_%H:%M:%S\").png\"",
+      command: [
+        "bash", "-c",
+        'IMG="$HOME/Pictures/Screenshots/$(date +%d-%m-%Y_%H-%M-%S).png"; AREA=$(slurp) || exit 1; grim -g "$AREA" - | exiftool -all= - > "$IMG" && wl-copy < "$IMG"'
+      ],
     });
   });
 
-  COMPOSITOR.key.bind("screenshot-full-save", "Alt+Shift+Print", () => {
+  COMPOSITOR.key.bind("screenshot-full-clipboard", "Shift+Print", () => {
     COMPOSITOR.process.spawn({
-      command: "grim \"~/Pictures/Screenshots/$(date +\"%d-%m-%Y_%H:%M:%S\").png\"",
+      command: ["bash", "-c", 'grim - | exiftool -all= - | wl-copy'],
+    });
+  });
+
+  COMPOSITOR.key.bind("screenshot-region-clipboard", "Print", () => {
+    COMPOSITOR.process.spawn({
+      command: ["bash", "-c", 'grim -g "$(slurp)" - | exiftool -all= - | wl-copy'],
     });
   });
 

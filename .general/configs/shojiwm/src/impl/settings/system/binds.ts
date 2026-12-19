@@ -68,13 +68,13 @@ export function initBinds(
 
   COMPOSITOR.key.bind("screenshot-region-save", "Alt+Print", () => {
     COMPOSITOR.process.spawn({
-      command: "grim -g \"$(slurp)\" \"~/Pictures/Screenshots/$(get-date-in-one-string).png\"",
+      command: "grim -g \"$(slurp)\" \"~/Pictures/Screenshots/$(date +\"%d-%m-%Y_%H:%M:%S\").png\"",
     });
   });
 
   COMPOSITOR.key.bind("screenshot-full-save", "Alt+Shift+Print", () => {
     COMPOSITOR.process.spawn({
-      command: "grim \"~/Pictures/Screenshots/$(get-date-in-one-string).png\"",
+      command: "grim \"~/Pictures/Screenshots/$(date +\"%d-%m-%Y_%H:%M:%S\").png\"",
     });
   });
 

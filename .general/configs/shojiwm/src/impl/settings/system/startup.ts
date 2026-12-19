@@ -93,13 +93,18 @@ export function initStartup(config: GlobalConfig) {
   });
 
   launchOnWorkspace("firefox-at-start", "firefox", 3, "firefox");
-  launchOnWorkspace("Telegram-at-start", "AyuGram", 4, "telegram");
+  launchOnWorkspace("Telegram-at-start", "AyuGram", 4, "ayugram");
 
   launchOnWorkspace("Terminal-at-startup-1", "kitty --class kitty-1", 1, "kitty-1", true);
   launchOnWorkspace("Terminal-at-startup-2", "kitty --class kitty-2", 2, "kitty-2", true);
   launchOnWorkspace("cava-at-startup", "kitty --class kitty-cava cava", 8, "kitty-cava");
   launchOnWorkspace("ncmpcpp-at-start", "kitty --class kitty-ncmpcpp ncmpcpp", 9, "kitty-ncmpcpp");
   launchOnWorkspace("btop-at-start", "kitty --class kitty-btop btop", 10, "kitty-btop");
+
+  COMPOSITOR.process.once("desktop-config", {
+    command: "sleep 1 && bash \"\$HOME\"/dotfiles/.general/configs/apply-preset.sh Default",
+    runPolicy: "once-per-session",
+  });
 }
 
 const MOVED_STARTUP_WINDOWS = new Set<string>();

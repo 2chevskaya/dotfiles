@@ -52,6 +52,8 @@ export enum Preset {
   Russian_doom_3,
   Russian_doom_4, Russian_doom_with_snow_4,
   Russian_doom_5, Russian_doom_with_snow_5,
+  // default one
+  Default,
 };
 
 // choose your own, if u r not using my nixos setup with custom screenlocker
@@ -145,6 +147,7 @@ export function getConfig(preset: Preset): GlobalConfig {
         screenLocker: screenLocker,
       }
 
+    case Preset.Default:
     case Preset.Russian_doom_1:
     case Preset.Russian_doom_with_snow_1:
     case Preset.Russian_doom_2:

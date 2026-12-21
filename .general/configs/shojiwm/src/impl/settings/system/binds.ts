@@ -181,7 +181,7 @@ export function initBinds(
   COMPOSITOR.key.bind("volume-mute", "xf86audiomute", () => {
     COMPOSITOR.process.spawn({ command: "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" });
   });
-  COMPOSITOR.key.bind("microphone-mute", "XF86AudioMicMute", () => {
+  COMPOSITOR.key.bind("microphone-toggle", "XF86AudioMicMute", () => {
     COMPOSITOR.process.spawn({ command: "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" });
   });
 
